@@ -1,0 +1,20 @@
+groups:
+  - name: AppAlerts
+    rules:
+      - alert: HighCPUUsage
+        expr: demo_cpu_usage > 70
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU usage high"
+          description: "CPU usage has been above 70% for more than 15 seconds."
+
+      - alert: AppDown
+        expr: up{job="demo_app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "App is down"
+          description: "The demo app is not responding to Prometheus scrapes."
